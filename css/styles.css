@@ -1,0 +1,95 @@
+/* Mobile First */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1E1E1E;
+    color: #CFCFCF;
+    font-family: Arial, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+    color: #F5F5F5;
+}
+
+a {
+    color: #3B82F6;
+}
+
+header,
+footer,
+article {
+    background-color: #383838;
+    border-radius: 8px;
+    padding: 0.75rem;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+nav a {
+    color: #F5F5F5;
+}
+
+nav a:hover {
+    color: #2563EB;
+}
+
+section {
+    margin-bottom: 1.5rem;
+}
+
+article {
+    margin-bottom: 0.5rem;
+}
+
+#product-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+button {
+    background-color: #3B82F6;
+    color: #1E1E1E;
+}
+
+form input {
+    width: 100%;
+    background-color: #383838;
+    color: #F5F5F5;
+}
+
+@media (min-width: 768px) {
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    nav {
+        flex-direction: row;
+    }
+
+    #product-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    #product-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
