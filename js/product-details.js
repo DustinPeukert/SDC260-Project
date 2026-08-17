@@ -23,6 +23,28 @@ if (product) {
     });
 
     document.title = `NexusForge | ${product.name}`;
+
+    const addToCartButton = document.getElementById("add-to-cart");
+    const cartMessage = document.getElementById("cart-message");
+
+    addToCartButton.addEventListener("click", function() {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        const existingProduct = cart.find(item => item.id === product.id);
+
+        if (existingProduct) {
+            existingProduct.quantity += 1;
+        } else {
+            cart.push({
+                id: product.id,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        cartMessage.textContent = "Product added to cart.";
+    });
 } else {
     document.getElementById("product-details").innerHTML = `
         <h2>Product Not Found</h2>
