@@ -8,12 +8,23 @@ body {
     background-color: #1E1E1E;
     color: #CFCFCF;
     font-family: Arial, sans-serif;
+    line-height: 1.4;
 }
 
 h1,
 h2,
 h3 {
     color: #F5F5F5;
+}
+
+article h3 {
+    margin-top: 0;
+}
+
+article a,
+section > a {
+    display: inline-block;
+    margin-top: 0.5rem;
 }
 
 a {
@@ -38,10 +49,13 @@ nav {
     flex-direction: column;
     align-items: center;
     gap: 1rem;
+    padding: 0.25rem 0.5rem;
 }
 
 nav a {
     color: #F5F5F5;
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
 
 nav a:hover {
@@ -54,6 +68,7 @@ section {
 
 article {
     margin-bottom: 0.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
 #product-list {
@@ -62,15 +77,61 @@ article {
     gap: 1rem;
 }
 
+#apply-coupon {
+    margin-top: 0.5rem;
+}
+
+#place-order {
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
 button {
     background-color: #3B82F6;
     color: #1E1E1E;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
-form input {
+button:hover {
+    background-color: #2563EB;
+}
+
+form {
+    max-width: 700px;
+}
+
+form input,
+form textarea {
     width: 100%;
     background-color: #383838;
     color: #F5F5F5;
+    border: 1px solid #CFCFCF;
+    border-radius: 4px;
+    padding: 0.5rem;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: #3B82F6;
+}
+
+form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+form label {
+    display: block;
+    margin-top: 0.75rem;
+    margin-bottom: 0.25rem;
+}
+
+footer {
+    text-align: center;
 }
 
 @media (min-width: 768px) {
