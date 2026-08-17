@@ -20,6 +20,7 @@ Date: 8/12/2026
         <nav>
             <a href="index.html">Home</a>
             <a href="products.html">Products</a>
+            <a href="#contact">Contact</a>
             <a href="cart.html">Cart</a>
             <a href="checkout.html">Checkout</a>
         </nav>
@@ -60,13 +61,13 @@ Date: 8/12/2026
             <article>
                 <h3>PNY GeForce RTX 5070 Ti</h3>
                 <p>$1099.99</p>
-                <a href="product-details.html">View Product</a>
+                <a href="product-details.html?id=GPU-1001">View Product</a>
             </article>
 
             <article>
                 <h3>HyperX Alloy Mechanical Keyboard</h3>
                 <p>$149.99</p>
-                <a href="product-details.html">View Product</a>
+                <a href="product-details.html?id=KEY-1001">View Product</a>
             </article>
         </section>
 
@@ -74,11 +75,51 @@ Date: 8/12/2026
             <h2>Current Promotions</h2>
             <p>Check back for upcoming NexusForge deals and featured offers.</p>
         </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+
+            <form id="contact-form" novalidate>
+                <label for="contact-name">Full Name:</label>
+                <input
+                    type="text"
+                    id="contact-name"
+                    name="contact-name"
+                >
+
+                <label for="contact-email">Email Address:</label>
+                <input
+                    type="email"
+                    id="contact-email"
+                    name="contact-email"
+                    required
+                >
+
+                <label for="contact-subject">Subject:</label>
+                <input
+                    type="text"
+                    id="contact-subject"
+                    name="contact-subject"
+                >
+
+                <label for="contact-message">Message:</label>
+                <textarea
+                    id="contact-message"
+                    name="contact-message"
+                    required
+                ></textarea>
+
+                <p id="contact-message-result"></p>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
     </main>
 
     <footer>
         <p>&copy; 2026 NexusForge</p>
     </footer>
+
+    <script src="js/contact.js"></script>
 
 </body>
 </html>
