@@ -20,6 +20,7 @@ Date: 8/12/2026
         <nav>
             <a href="index.html">Home</a>
             <a href="products.html">Products</a>
+            <a href="index.html#contact">Contact</a>
             <a href="cart.html">Cart</a>
             <a href="checkout.html">Checkout</a>
         </nav>
@@ -31,7 +32,7 @@ Date: 8/12/2026
             <p>Enter your shipping and payment information to complete your order.</p>
         </section>
 
-        <form>
+        <form id="checkout-form" novalidate>
             <section>
                 <h2>Contact Information</h2>
 
@@ -92,6 +93,18 @@ Date: 8/12/2026
                     type="text"
                     id="zip"
                     name="zip"
+                    placeholder="12345"
+                    required
+                >
+
+                <br>
+
+                <label for="phone">Phone Number:</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="7571112345"
                     required
                 >
             </section>
@@ -114,6 +127,7 @@ Date: 8/12/2026
                     type="text"
                     id="card-number"
                     name="card-number"
+                    placeholder="1234567891012345"
                     required
                 >
 
@@ -135,8 +149,24 @@ Date: 8/12/2026
                     type="text"
                     id="security-code"
                     name="security-code"
+                    placeholder="123"
                     required
                 >
+            </section>
+
+            <section>
+                <h2>Coupon Code</h2>
+
+                <label for="coupon-code">Coupon Code:</label>
+                <input
+                    type="text"
+                    id="coupon-code"
+                    name="coupon-code"
+                >
+
+                <button type="button" id="apply-coupon">Apply Coupon</button>
+
+                <p id="coupon-message"></p>
             </section>
 
             <section>
@@ -153,6 +183,7 @@ Date: 8/12/2026
                 </p>
             </section>
 
+            <p id="checkout-message"></p>
             <button type="submit">Place Order</button>
         </form>
     </main>
@@ -160,6 +191,9 @@ Date: 8/12/2026
     <footer>
         <p>&copy; 2026 NexusForge</p>
     </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/checkout.js"></script>
 
 </body>
 </html>
