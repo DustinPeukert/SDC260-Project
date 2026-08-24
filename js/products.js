@@ -7,7 +7,6 @@ const products = [
         description: "A high-performance graphics card designed for modern gaming, streaming, and content creation.",
         price: 1099.99,
         stock: 24,
-        availability: "In Stock",
         rating: 4.7,
         image: "images/GPU-1001.png",
         specifications: [
@@ -26,7 +25,6 @@ const products = [
         description: "A full-size mechanical gaming keyboard with RGB lighting and a durable aluminum frame.",
         price: 149.99,
         stock: 6,
-        availability: "Low Stock",
         rating: 4.6,
         image: "images/KEY-1001.png",
         specifications: [
@@ -46,7 +44,6 @@ const products = [
         description: "An eight-core desktop processor designed for high-performance gaming and multitasking.",
         price: 399.99,
         stock: 18,
-        availability: "In Stock",
         rating: 4.9,
         image: "images/CPU-1001.png",
         specifications: [
@@ -66,7 +63,6 @@ const products = [
         description: "An ATX gaming motherboard designed for AMD AM5 processors with built-in Wi-Fi and modern connectivity.",
         price: 219.99,
         stock: 12,
-        availability: "In Stock",
         rating: 4.5,
         image: "images/MB-1001.png",
         specifications: [
@@ -86,7 +82,6 @@ const products = [
         description: "A 32GB DDR5 memory kit designed for gaming, productivity, and modern desktop systems.",
         price: 109.99,
         stock: 30,
-        availability: "In Stock",
         rating: 4.8,
         image: "images/RAM-1001.png",
         specifications: [
@@ -106,7 +101,6 @@ const products = [
         description: "A high-speed NVMe solid state drive designed for gaming, large applications, and fast file transfers.",
         price: 179.99,
         stock: 20,
-        availability: "In Stock",
         rating: 4.8,
         image: "images/SSD-1001.png",
         specifications: [
@@ -126,7 +120,6 @@ const products = [
         description: "An 850-watt modular power supply designed for gaming PCs and high-performance components.",
         price: 149.99,
         stock: 9,
-        availability: "Low Stock",
         rating: 4.8,
         image: "images/PSU-1001.png",
         specifications: [
@@ -146,7 +139,6 @@ const products = [
         description: "A wired gaming mouse designed for accurate tracking, customizable controls, and comfortable everyday use.",
         price: 79.99,
         stock: 25,
-        availability: "In Stock",
         rating: 4.6,
         image: "images/MOUSE-1001.png",
         specifications: [
@@ -166,7 +158,6 @@ const products = [
         description: "A gaming headset designed for long sessions with clear audio, a detachable microphone, and comfortable ear cushions.",
         price: 99.99,
         stock: 15,
-        availability: "In Stock",
         rating: 4.5,
         image: "images/HEAD-1001.png",
         specifications: [
@@ -186,7 +177,6 @@ const products = [
         description: "A dual-band wireless router designed for gaming, streaming, and multiple connected devices.",
         price: 119.99,
         stock: 4,
-        availability: "Low Stock",
         rating: 4.4,
         image: "images/NET-1001.png",
         specifications: [
