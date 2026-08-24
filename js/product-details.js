@@ -26,7 +26,6 @@ if (product) {
     const addToCartButton = document.getElementById("add-to-cart");
     const cartMessage = document.getElementById("cart-message");
     const stockDisplay = document.getElementById("product-stock");
-    const availabilityDisplay = document.getElementById("product-availability");
 
     function updateStockDisplay() {
         const inventory = getInventory();
@@ -35,13 +34,9 @@ if (product) {
         stockDisplay.textContent = availableStock;
 
         if (availableStock <= 0) {
-            availabilityDisplay.textContent = "Out of Stock";
-
             addToCartButton.setAttribute("aria-disabled", "true");
             addToCartButton.title = "Out of Stock";
         } else {
-            availabilityDisplay.textContent = product.availability;
-
             addToCartButton.removeAttribute("aria-disabled");
             addToCartButton.removeAttribute("title");
         }
