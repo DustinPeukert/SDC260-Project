@@ -9,6 +9,7 @@ const products = [
         stock: 24,
         availability: "In Stock",
         rating: 4.7,
+        image: "images/GPU-1001.png",
         specifications: [
             "Graphics Memory: 16 GB GDDR7",
             "Interface: PCI Express 5.0",
@@ -27,6 +28,7 @@ const products = [
         stock: 6,
         availability: "Low Stock",
         rating: 4.6,
+        image: "images/KEY-1001.png",
         specifications: [
             "Keyboard Layout: Full Size",
             "Switch Type: Mechanical Linear Switches",
@@ -46,6 +48,7 @@ const products = [
         stock: 18,
         availability: "In Stock",
         rating: 4.9,
+        image: "images/CPU-1001.png",
         specifications: [
             "Socket: AM5",
             "Cores: 8",
@@ -65,6 +68,7 @@ const products = [
         stock: 12,
         availability: "In Stock",
         rating: 4.5,
+        image: "images/MB-1001.png",
         specifications: [
             "Socket: AM5",
             "Form Factor: ATX",
@@ -84,6 +88,7 @@ const products = [
         stock: 30,
         availability: "In Stock",
         rating: 4.8,
+        image: "images/RAM-1001.png",
         specifications: [
             "Capacity: 32 GB",
             "Modules: 2 x 16 GB",
@@ -103,6 +108,7 @@ const products = [
         stock: 20,
         availability: "In Stock",
         rating: 4.8,
+        image: "images/SSD-1001.png",
         specifications: [
             "Capacity: 2 TB",
             "Drive Type: NVMe SSD",
@@ -122,6 +128,7 @@ const products = [
         stock: 9,
         availability: "Low Stock",
         rating: 4.8,
+        image: "images/PSU-1001.png",
         specifications: [
             "Wattage: 850 watts",
             "Modular: Fully Modular",
@@ -141,6 +148,7 @@ const products = [
         stock: 25,
         availability: "In Stock",
         rating: 4.6,
+        image: "images/MOUSE-1001.png",
         specifications: [
             "Connection Type: Wired USB",
             "Sensor Type: Optical",
@@ -160,6 +168,7 @@ const products = [
         stock: 15,
         availability: "In Stock",
         rating: 4.5,
+        image: "images/HEAD-1001.png",
         specifications: [
             "Connection Type: Wired",
             "Microphone: Detachable",
@@ -179,6 +188,7 @@ const products = [
         stock: 4,
         availability: "Low Stock",
         rating: 4.4,
+        image: "images/NET-1001.png",
         specifications: [
             "Wireless Standard: Wi-Fi 6",
             "Frequency Bands: Dual-Band",
