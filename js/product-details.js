@@ -4,6 +4,8 @@ const productId = params.get("id");
 const product = products.find(item => item.id === productId);
 
 if (product) {
+    document.getElementById("product-image").src = product.image;
+    document.getElementById("product-image").alt = product.name;
     document.getElementById("product-name").textContent = product.name;
     document.getElementById("product-id").textContent = product.id;
     document.getElementById("product-category").textContent = product.category;
