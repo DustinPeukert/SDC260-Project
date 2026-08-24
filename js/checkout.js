@@ -145,5 +145,23 @@ checkoutForm.addEventListener("submit", function(event) {
         return;
     }
 
-    checkoutMessage.textContent = "Checkout information is valid.";
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if (cart.length === 0) {
+        checkoutMessage.textContent = "Your cart is empty.";
+        return;
+    }
+
+    const orderTotal = checkoutTotal.textContent;
+
+    localStorage.removeItem("cart");
+
+    checkoutForm.reset();
+
+    checkoutSubtotal.textContent = "$0.00";
+    checkoutTotal.textContent = "$0.00";
+    couponMessage.textContent = "";
+
+    checkoutMessage.textContent =
+        `Order placed successfully. Order total: ${orderTotal}`;
 });
