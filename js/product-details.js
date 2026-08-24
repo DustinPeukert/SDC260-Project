@@ -1,6 +1,5 @@
 const params = new URLSearchParams(window.location.search);
 const productId = params.get("id");
-
 const product = products.find(item => item.id === productId);
 
 if (product) {
@@ -12,8 +11,6 @@ if (product) {
     document.getElementById("product-brand").textContent = product.brand;
     document.getElementById("product-description").textContent = product.description;
     document.getElementById("product-price").textContent = product.price.toFixed(2);
-    document.getElementById("product-stock").textContent = product.stock;
-    document.getElementById("product-availability").textContent = product.availability;
     document.getElementById("product-rating").textContent = product.rating;
 
     const specificationsList = document.getElementById("product-specifications");
@@ -28,9 +25,38 @@ if (product) {
 
     const addToCartButton = document.getElementById("add-to-cart");
     const cartMessage = document.getElementById("cart-message");
+    const stockDisplay = document.getElementById("product-stock");
+    const availabilityDisplay = document.getElementById("product-availability");
+
+    function updateStockDisplay() {
+        const inventory = getInventory();
+        const availableStock = inventory[product.id];
+
+        stockDisplay.textContent = availableStock;
+
+        if (availableStock <= 0) {
+            availabilityDisplay.textContent = "Out of Stock";
+
+            addToCartButton.setAttribute("aria-disabled", "true");
+            addToCartButton.title = "Out of Stock";
+        } else {
+            availabilityDisplay.textContent = product.availability;
+
+            addToCartButton.removeAttribute("aria-disabled");
+            addToCartButton.removeAttribute("title");
+        }
+    }
 
     addToCartButton.addEventListener("click", function() {
         let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let inventory = getInventory();
+
+        const availableStock = inventory[product.id];
+
+        if (availableStock <= 0) {
+            cartMessage.textContent = "Out of Stock.";
+            return;
+        }
 
         const existingProduct = cart.find(item => item.id === product.id);
 
@@ -43,10 +69,17 @@ if (product) {
             });
         }
 
+        inventory[product.id] -= 1;
+
         localStorage.setItem("cart", JSON.stringify(cart));
+        saveInventory(inventory);
 
         cartMessage.textContent = "Product added to cart.";
+
+        updateStockDisplay();
     });
+
+    updateStockDisplay();
 } else {
     document.getElementById("product-details").innerHTML = `
         <h2>Product Not Found</h2>
