@@ -216,6 +216,16 @@ article {
     margin-right: auto;
 }
 
+#product-search {
+    width: 100%;
+    max-width: 700px;
+    background-color: #383838;
+    color: #F5F5F5;
+    border: 1px solid #CFCFCF;
+    border-radius: 4px;
+    padding: 0.5rem;
+}
+
 button {
     background-color: #3B82F6;
     color: #1E1E1E;

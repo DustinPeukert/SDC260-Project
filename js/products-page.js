@@ -4,6 +4,10 @@ const inventory = getInventory();
 products.forEach(product => {
     const article = document.createElement("article");
 
+    article.dataset.name = product.name.toLowerCase();
+    article.dataset.brand = product.brand.toLowerCase();
+    article.dataset.category = product.category.toLowerCase();
+
     const availableStock = inventory[product.id];
 
     article.innerHTML = `
@@ -85,6 +89,26 @@ addToCartButtons.forEach(button => {
         if (inventory[productId] <= 0) {
             button.setAttribute("aria-disabled", "true");
             button.title = "Out of Stock";
+        }
+    });
+});
+
+const productSearch = document.getElementById("product-search");
+
+productSearch.addEventListener("input", function() {
+    const searchTerm = productSearch.value.toLowerCase();
+
+    const productCards = productList.querySelectorAll("article");
+
+    productCards.forEach(card => {
+        const matchesName = card.dataset.name.includes(searchTerm);
+        const matchesBrand = card.dataset.brand.includes(searchTerm);
+        const matchesCategory = card.dataset.category.includes(searchTerm);
+
+        if (matchesName || matchesBrand || matchesCategory) {
+            card.style.display = "flex";
+        } else {
+            card.style.display = "none";
         }
     });
 });
