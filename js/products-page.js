@@ -172,3 +172,16 @@ categoryFilters.forEach(checkbox => {
 priceFilters.forEach(checkbox => {
     checkbox.addEventListener("change", filterProducts);
 });
+
+const urlParams = new URLSearchParams(window.location.search);
+const categoryFromUrl = urlParams.get("category");
+
+if (categoryFromUrl) {
+    categoryFilters.forEach(checkbox => {
+        if (checkbox.value === categoryFromUrl) {
+            checkbox.checked = true;
+        }
+    });
+
+    filterProducts();
+}

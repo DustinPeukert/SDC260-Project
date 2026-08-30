@@ -226,6 +226,139 @@ article {
     padding: 0.5rem;
 }
 
+#product-filters {
+    background-color: #383838;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+#product-filters h2 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+}
+
+#product-filters h3 {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+#product-filters label {
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+#product-filters input[type="checkbox"] {
+    margin-right: 0.4rem;
+    accent-color: #3B82F6;
+}
+
+#product-search-section {
+    background-color: #383838;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+#product-search-section h2 {
+    margin-top: 0;
+}
+
+#product-search:focus {
+    border-color: #3B82F6;
+}
+
+#product-filters label,
+#product-filters input[type="checkbox"] {
+    cursor: pointer;
+}
+
+#catalog-intro,
+#product-filters,
+#product-search-section,
+#products-section {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#catalog-intro {
+    background-color: #383838;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+#products-section {
+    background-color: #383838;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+#products-section > h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+#catalog-intro {
+    background-color: #383838;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+#catalog-intro h2 {
+    margin-top: 0;
+}
+
+.category-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.category-card-link:hover article {
+    background-color: #444444;
+}
+
+.category-card-link:hover h3 {
+    color: #3B82F6;
+}
+
+#home-categories > h2 {
+    text-align: center;
+}
+
+#home-categories {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+
+    display: grid;
+    gap: 0.75rem;
+}
+
+.category-card-link article {
+    margin-bottom: 0;
+    padding: 1rem;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.category-card-link article h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.category-card-link article p {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+#featured-products {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 button {
     background-color: #3B82F6;
     color: #1E1E1E;
