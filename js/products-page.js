@@ -7,6 +7,8 @@ products.forEach(product => {
     article.dataset.name = product.name.toLowerCase();
     article.dataset.brand = product.brand.toLowerCase();
     article.dataset.category = product.category.toLowerCase();
+    article.dataset.group = product.group;
+    article.dataset.price = product.price;
 
     const availableStock = inventory[product.id];
 
@@ -80,11 +82,8 @@ addToCartButtons.forEach(button => {
         localStorage.setItem("cart", JSON.stringify(cart));
         saveInventory(inventory);
 
-        document.getElementById(`stock-${productId}`).textContent =
-            inventory[productId];
-
-        document.getElementById(`cart-message-${productId}`).textContent =
-            "Product added to cart.";
+        document.getElementById(`stock-${productId}`).textContent = inventory[productId];
+        document.getElementById(`cart-message-${productId}`).textContent = "Product added to cart.";
 
         if (inventory[productId] <= 0) {
             button.setAttribute("aria-disabled", "true");
@@ -94,21 +93,82 @@ addToCartButtons.forEach(button => {
 });
 
 const productSearch = document.getElementById("product-search");
+const categoryFilters = document.querySelectorAll(".category-filter");
+const priceFilters = document.querySelectorAll(".price-filter");
 
-productSearch.addEventListener("input", function() {
+function filterProducts() {
     const searchTerm = productSearch.value.toLowerCase();
 
-    const productCards = productList.querySelectorAll("article");
+    const selectedCategories = [
+        ...document.querySelectorAll(".category-filter:checked")
+    ].map(checkbox => checkbox.value);
+
+    const selectedPrices = [
+        ...document.querySelectorAll(".price-filter:checked")
+    ].map(checkbox => checkbox.value);
+
+    const productCards =
+        productList.querySelectorAll("article");
 
     productCards.forEach(card => {
-        const matchesName = card.dataset.name.includes(searchTerm);
-        const matchesBrand = card.dataset.brand.includes(searchTerm);
-        const matchesCategory = card.dataset.category.includes(searchTerm);
+        const price = Number(card.dataset.price);
 
-        if (matchesName || matchesBrand || matchesCategory) {
+        const matchesSearch =
+            card.dataset.name.includes(searchTerm) ||
+            card.dataset.brand.includes(searchTerm) ||
+            card.dataset.category.includes(searchTerm) ||
+            card.dataset.group.toLowerCase().includes(searchTerm);
+
+        const matchesCategory =
+            selectedCategories.length === 0 ||
+            selectedCategories.includes(card.dataset.group);
+
+        let matchesPrice = selectedPrices.length === 0;
+
+        selectedPrices.forEach(priceRange => {
+            if (priceRange === "under100" && price < 100) {
+                matchesPrice = true;
+            }
+
+            if (
+                priceRange === "100to250" &&
+                price >= 100 &&
+                price < 250
+            ) {
+                matchesPrice = true;
+            }
+
+            if (
+                priceRange === "250to500" &&
+                price >= 250 &&
+                price <= 500
+            ) {
+                matchesPrice = true;
+            }
+
+            if (priceRange === "over500" && price > 500) {
+                matchesPrice = true;
+            }
+        });
+
+        if (
+            matchesSearch &&
+            matchesCategory &&
+            matchesPrice
+        ) {
             card.style.display = "flex";
         } else {
             card.style.display = "none";
         }
     });
+}
+
+productSearch.addEventListener("input", filterProducts);
+
+categoryFilters.forEach(checkbox => {
+    checkbox.addEventListener("change", filterProducts);
+});
+
+priceFilters.forEach(checkbox => {
+    checkbox.addEventListener("change", filterProducts);
 });
